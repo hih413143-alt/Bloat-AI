@@ -1,0 +1,98 @@
+
+{
+  "name": "ChecklistItem",
+  "type": "object",
+  "properties": {
+    "source_file_id": {
+      "type": "string",
+      "description": "Source file the task belongs to"
+    },
+    "suggestion_id": {
+      "type": "string",
+      "description": "Improvement suggestion that produced the task"
+    },
+    "task_text": {
+      "type": "string",
+      "description": "What needs to be done"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "green"
+      ],
+      "description": "Task priority"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "done"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ],
+      "description": "Task state"
+    },
+    "reviewer": {
+      "type": "string",
+      "description": "Who reviews the change"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-form notes"
+    }
+  },
+  "required": [
+    "source_file_id",
+    "task_text"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

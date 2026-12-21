@@ -1,0 +1,101 @@
+
+{
+  "name": "SourceFile",
+  "type": "object",
+  "properties": {
+    "repository_id": {
+      "type": "string",
+      "description": "Repository this file belongs to"
+    },
+    "path": {
+      "type": "string",
+      "description": "Path inside the repository"
+    },
+    "language": {
+      "type": "string",
+      "description": "Detected language"
+    },
+    "content": {
+      "type": "string",
+      "description": "Content snapshot taken at analysis time"
+    },
+    "line_count": {
+      "type": "number",
+      "description": "Lines in the snapshot"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One paragraph overview of the file"
+    },
+    "is_selected": {
+      "type": "boolean",
+      "description": "Currently open in the workspace"
+    },
+    "analysis_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "ready",
+        "unsupported",
+        "error"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow",
+        "red"
+      ],
+      "description": "State of the analysis for this file"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Reason the file could not be analysed"
+    }
+  },
+  "required": [
+    "repository_id",
+    "path",
+    "analysis_status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

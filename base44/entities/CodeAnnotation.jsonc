@@ -1,0 +1,96 @@
+
+{
+  "name": "CodeAnnotation",
+  "type": "object",
+  "properties": {
+    "source_file_id": {
+      "type": "string",
+      "description": "Source file being annotated"
+    },
+    "start_line": {
+      "type": "number",
+      "description": "First line of the annotated range"
+    },
+    "end_line": {
+      "type": "number",
+      "description": "Last line of the annotated range"
+    },
+    "function_name": {
+      "type": "string",
+      "description": "Function or module the range belongs to"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "function",
+        "block",
+        "loop",
+        "guard",
+        "return"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "sky",
+        "yellow",
+        "gray"
+      ],
+      "description": "Shape of the annotated range"
+    },
+    "explanation": {
+      "type": "string",
+      "description": "What this range does, in plain language"
+    },
+    "node_key": {
+      "type": "string",
+      "description": "Mind map node this range maps to"
+    }
+  },
+  "required": [
+    "source_file_id",
+    "start_line",
+    "end_line",
+    "explanation"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+
+{
+  "name": "RecommendedSkill",
+  "type": "object",
+  "properties": {
+    "source_file_id": {
+      "type": "string",
+      "description": "Source file the skill was derived from"
+    },
+    "title": {
+      "type": "string",
+      "description": "Name of the practice or skill"
+    },
+    "description": {
+      "type": "string",
+      "description": "What to learn and how it prevents the error"
+    },
+    "related_finding": {
+      "type": "string",
+      "description": "The finding in this file that motivated it"
+    },
+    "learning_status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "learned"
+      ],
+      "enumColors": [
+        "gray",
+        "green"
+      ],
+      "description": "Whether the reader has picked this up"
+    }
+  },
+  "required": [
+    "source_file_id",
+    "title",
+    "description"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
